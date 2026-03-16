@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOA Clientes - Mi Viaje</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/cliente.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Client Version -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="material-symbols-outlined logo-icon">airplane_ticket</span>
+                <h2>BOA Viajes</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="cliente_dashboard.html">
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Mi Viaje</span>
+                </a></li>
+                <li><a href="cliente_reservas.html">
+                    <span class="material-symbols-outlined">luggage</span>
+                    <span>Reservar Vuelos</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Código de Reserva (PNR)...">
+                </div>
+                <div class="user-profile">
+                    <button class="notification-btn" id="notifyBtn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="badge">1</span>
+                    </button>
+                    <div class="avatar" style="background-color: var(--status-green);">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Pasajero VIP</span>
+                        <span class="role">Programa Millas</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-wrapper dashboard-page">
+                <div class="welcome-banner">
+                    <div>
+                        <h2>¡Bienvenido a bordo, pasajero!</h2>
+                        <p>Aquí puedes verificar el estado de tus vuelos en tiempo real.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Avión en vuelo" class="banner-img">
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Flight Status Card -->
+                    <div class="card my-flight">
+                        <div class="widget-header">
+                            <h3>Próximo Vuelo</h3>
+                            <span class="status-badge status-en-vuelo">En Vuelo</span>
+                        </div>
+                        
+                        <div class="flight-route-display">
+                            <div class="city">
+                                <h1>VVI</h1>
+                                <p>Santa Cruz</p>
+                                <span class="time">14:30</span>
+                            </div>
+                            <div class="plane-icon">
+                                <span class="material-symbols-outlined">flight_takeoff</span>
+                                <div class="dotted-line"></div>
+                            </div>
+                            <div class="city">
+                                <h1>LPB</h1>
+                                <p>La Paz</p>
+                                <span class="time">15:45</span>
+                            </div>
+                        </div>
+
+                        <div class="flight-details-grid">
+                            <div class="detail-box">
+                                <span class="label">Vuelo</span>
+                                <span class="value">OB-734</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="label">Asiento</span>
+                                <span class="value">12A</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="label">Puerta</span>
+                                <span class="value">G4</span>
+                            </div>
+                            <div class="detail-box">
+                                <span class="label">Terminal</span>
+                                <span class="value">Nacional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Announcements/Offers -->
+                    <div class="card offers">
+                        <div class="widget-header">
+                            <h3>Información Relevante</h3>
+                        </div>
+                        <ul class="info-list">
+                            <li>
+                                <div class="info-icon blue"><span class="material-symbols-outlined">info</span></div>
+                                <div>
+                                    <h4>Clima en La Paz</h4>
+                                    <p>12°C - Parcialmente nublado</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="info-icon orange"><span class="material-symbols-outlined">luggage</span></div>
+                                <div>
+                                    <h4>Límite de Equipaje</h4>
+                                    <p>Recuerda: 1 pieza de 20kg en bodega.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <button class="btn-primary" style="width:100%; margin-top:20px;">Hacer Check-in Web</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/global.js"></script>
+    <script src="../js/cliente.js"></script>
+</body>
+</html>

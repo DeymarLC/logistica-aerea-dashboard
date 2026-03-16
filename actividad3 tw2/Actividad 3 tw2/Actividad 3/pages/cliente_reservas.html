@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOA Clientes - Reservar Vuelos</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/cliente.css">
+    <style>
+        .booking-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flight-type-selector {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .type-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 16px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .type-btn.active {
+            color: var(--accent-blue);
+        }
+
+        .type-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-blue);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .booking-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--primary-bg);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .booking-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-flight-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color var(--transition-speed) ease;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .search-flight-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .results-container {
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Client Version -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="material-symbols-outlined logo-icon">airplane_ticket</span>
+                <h2>BOA Viajes</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="cliente_dashboard.html">
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Mi Viaje</span>
+                </a></li>
+                <li class="active"><a href="cliente_reservas.html">
+                    <span class="material-symbols-outlined">luggage</span>
+                    <span>Reservar Vuelos</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <!-- Clean header for booking -->
+                </div>
+                <div class="user-profile">
+                    <button class="notification-btn" id="notifyBtn">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="avatar" style="background-color: var(--status-green);">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Pasajero VIP</span>
+                        <span class="role">Programa Millas</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-wrapper dashboard-page">
+                <div class="booking-card">
+                    <div class="flight-type-selector">
+                        <button class="type-btn active" type="button">Ida y Vuelta</button>
+                        <button class="type-btn" type="button">Solo Ida</button>
+                    </div>
+
+                    <form id="bookingForm" class="booking-form">
+                        <div>
+                            <label class="form-label">Origen</label>
+                            <select class="booking-input" required>
+                                <option value="">Seleccione Origen...</option>
+                                <option value="VVI">Santa Cruz (VVI)</option>
+                                <option value="LPB">La Paz (LPB)</option>
+                                <option value="CBB">Cochabamba (CBB)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label">Destino</label>
+                            <select class="booking-input" required>
+                                <option value="">Seleccione Destino...</option>
+                                <option value="LPB">La Paz (LPB)</option>
+                                <option value="VVI">Santa Cruz (VVI)</option>
+                                <option value="MIA">Miami (MIA)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Fecha de Salida</label>
+                            <input type="date" class="booking-input" required>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Fecha de Retorno</label>
+                            <input type="date" class="booking-input">
+                        </div>
+
+                        <div class="full-width">
+                            <label class="form-label">Pasajeros</label>
+                            <select class="booking-input">
+                                <option value="1">1 Adulto</option>
+                                <option value="2">2 Adultos</option>
+                                <option value="3">2 Adultos, 1 Niño</option>
+                            </select>
+                        </div>
+
+                        <div class="full-width">
+                            <button type="submit" class="search-flight-btn" id="searchBtn">
+                                <span class="material-symbols-outlined">search</span>
+                                Buscar Vuelos
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="resultsArea" class="results-container">
+                        <div style="text-align: center; color: var(--text-muted); padding: 40px 0;">
+                            <span class="material-symbols-outlined" style="font-size: 48px; display: block; margin-bottom: 16px;">explore</span>
+                            <h3>Buscando Disponibilidad...</h3>
+                            <p>Conectando con el inventario simulado de Sincronía BOA.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/global.js"></script>
+    <script src="../js/cliente.js"></script>
+</body>
+</html>

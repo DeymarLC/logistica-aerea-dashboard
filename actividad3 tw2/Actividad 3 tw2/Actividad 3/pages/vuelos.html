@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronía Aérea BOA - Vuelos en Curso</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/vuelos.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="material-symbols-outlined logo-icon">flight_takeoff</span>
+                <h2>BOA Sincronía</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li class="active"><a href="vuelos.html">
+                    <span class="material-symbols-outlined">connecting_airports</span>
+                    <span>Vuelos en Curso</span>
+                </a></li>
+                <li><a href="flota.html">
+                    <span class="material-symbols-outlined">airlines</span>
+                    <span>Flota</span>
+                </a></li>
+                <li><a href="pasajeros.html">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Pasajeros</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Buscar vuelo, matrícula...">
+                </div>
+                <div class="user-profile">
+                    <button class="notification-btn" id="notifyBtn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="avatar">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Admin Logística</span>
+                        <span class="role">Centro de Control</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Wrapper -->
+            <div class="page-wrapper">
+                <div class="page-header">
+                    <h2>Vuelos en Curso</h2>
+                    <div class="header-actions">
+                        <button class="btn-secondary filter-btn"><span class="material-symbols-outlined">filter_list</span> Filtrar</button>
+                        <button class="btn-primary" id="newFlightBtn"><span class="material-symbols-outlined">add</span> Nuevo Vuelo</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nro Vuelo</th>
+                                    <th>Ruta</th>
+                                    <th>Aeronave</th>
+                                    <th>Hora Prog.</th>
+                                    <th>Hora Est.</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vuelosList">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for flight CRUD -->
+    <div id="flightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Programar Nuevo Vuelo</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="newFlightForm">
+                    <input type="hidden" id="flightId" value="">
+                    
+                    <div class="form-group">
+                        <label>Número de Vuelo</label>
+                        <input type="text" id="flNum" placeholder="EJ: OB-123" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ruta</label>
+                        <input type="text" id="flRoute" placeholder="EJ: VVI - LPB" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Aeronave</label>
+                        <input type="text" id="flAircraft" placeholder="EJ: B737-800" required>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:12px;">
+                        <div style="flex:1;">
+                            <label>Hora Prog.</label>
+                            <input type="time" id="flSched" required>
+                        </div>
+                        <div style="flex:1;">
+                            <label>Hora Est.</label>
+                            <input type="time" id="flEst" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="flStatus" style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px; font-size:1rem; outline:none;">
+                            <option value="Agendado">Agendado</option>
+                            <option value="Abordando">Abordando</option>
+                            <option value="En Vuelo">En Vuelo</option>
+                            <option value="Aterrizado">Aterrizado</option>
+                            <option value="Retrasado">Retrasado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="saveFlightBtn">Guardar Vuelo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/global.js"></script>
+    <script src="../js/vuelos.js"></script>
+</body>
+</html>

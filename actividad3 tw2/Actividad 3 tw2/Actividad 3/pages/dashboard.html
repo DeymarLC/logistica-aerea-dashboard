@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronía Aérea BOA - Dashboard</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="material-symbols-outlined logo-icon">flight_takeoff</span>
+                <h2>BOA Sincronía</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="vuelos.html">
+                    <span class="material-symbols-outlined">connecting_airports</span>
+                    <span>Vuelos en Curso</span>
+                </a></li>
+                <li><a href="flota.html">
+                    <span class="material-symbols-outlined">airlines</span>
+                    <span>Flota</span>
+                </a></li>
+                <li><a href="pasajeros.html">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Pasajeros</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Buscar rápido...">
+                </div>
+                <div class="user-profile">
+                    <button class="notification-btn" id="notifyBtn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="avatar">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Admin Logística</span>
+                        <span class="role">Centro de Control</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Wrapper -->
+            <div class="page-wrapper dashboard-page">
+                <div class="kpi-cards">
+                    <div class="card kpi">
+                        <div class="kpi-icon blue">
+                            <span class="material-symbols-outlined">flight</span>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Vuelos Activos</h3>
+                            <p class="value" id="activeFlightsCount">24</p>
+                        </div>
+                    </div>
+                    <div class="card kpi">
+                        <div class="kpi-icon green">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>A Tiempo</h3>
+                            <p class="value">95%</p>
+                        </div>
+                    </div>
+                    <div class="card kpi">
+                        <div class="kpi-icon orange">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Retrasados</h3>
+                            <p class="value" id="delayedFlightsCount">2</p>
+                        </div>
+                    </div>
+                    <div class="card kpi">
+                        <div class="kpi-icon purple">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Pax en Tránsito</h3>
+                            <p class="value">3,450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card widget flights-list-widget">
+                        <div class="widget-header">
+                            <h3>Arribos / Salidas (En Vivo)</h3>
+                            <button class="btn-primary" id="refreshFlightsBtn">
+                                <span class="material-symbols-outlined">refresh</span>
+                                Actualizar
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Vuelo</th>
+                                        <th>Origen</th>
+                                        <th>Destino</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="flightsTableBody">
+                                    <!-- Injected by Dashboard JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card widget map-widget">
+                        <div class="widget-header">
+                            <h3>Mapa de Rutas</h3>
+                        </div>
+                        <div class="map-placeholder">
+                            <div class="radar">
+                                <div class="sweep"></div>
+                                <div class="blip" style="top: 30%; left: 40%;"></div>
+                                <div class="blip" style="top: 70%; left: 60%;"></div>
+                                <div class="blip" style="top: 50%; left: 80%;"></div>
+                            </div>
+                            <p class="map-overlay-text">Simulación Radárica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/global.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

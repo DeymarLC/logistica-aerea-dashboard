@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronía Aérea BOA - Acceso</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <span class="material-symbols-outlined logo-icon">flight_takeoff</span>
+            <h1>Sincronía Aérea (BOA)</h1>
+            <p>Portal de Gestión Operativa</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Usuario Corporativo</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" placeholder="ej. j.perez (Opcional en demo)">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Contraseña</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="•••••••• (Opcional en demo)">
+                    <span class="material-symbols-outlined">lock</span>
+                </div>
+            </div>
+            
+            <p id="errorMsg" class="error-msg">Credenciales incorrectas.</p>
+
+            <button type="submit" class="login-btn" id="loginBtn" style="background-color: var(--accent-blue);">
+                <span class="material-symbols-outlined">domain</span>
+                Entrar como Empresa (Admin)
+            </button>
+            
+            <button type="button" class="login-btn" id="guestBtn" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); margin-top: 12px; color: var(--text-light); transition: all 0.3s ease;">
+                <span class="material-symbols-outlined">person</span>
+                Entrar como Cliente (Invitado)
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>&copy; 2026 BOA Boliviana de Aviación</p>
+            <p>Sistema de Control Estudiantil (Semana 1)</p>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronía Aérea BOA - Flota</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/flota.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="material-symbols-outlined logo-icon">flight_takeoff</span>
+                <h2>BOA Sincronía</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="vuelos.html">
+                    <span class="material-symbols-outlined">connecting_airports</span>
+                    <span>Vuelos en Curso</span>
+                </a></li>
+                <li class="active"><a href="flota.html">
+                    <span class="material-symbols-outlined">airlines</span>
+                    <span>Flota</span>
+                </a></li>
+                <li><a href="pasajeros.html">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Pasajeros</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Buscar por matrícula...">
+                </div>
+                <div class="user-profile">
+                    <button class="notification-btn" id="notifyBtn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="avatar">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Admin Logística</span>
+                        <span class="role">Centro de Control</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Cerrar Sesión">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-wrapper">
+                <div class="page-header">
+                    <h2>Gestión de Flota</h2>
+                    <div class="header-actions">
+                        <button class="btn-primary" id="newAircraftBtn"><span class="material-symbols-outlined">add</span> Registrar Aeronave</button>
+                    </div>
+                </div>
+
+                <div class="flota-grid" id="flotaGrid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Fleet CRUD -->
+    <div id="fleetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="fleetModalTitle">Registrar Aeronave</h3>
+                <span class="close-modal" id="closeFleetModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="fleetForm">
+                    <input type="hidden" id="acIndex" value="">
+                    
+                    <div class="form-group">
+                        <label>Matrícula</label>
+                        <input type="text" id="acReg" placeholder="EJ: CP-1234" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" id="acModel" placeholder="EJ: Boeing 737-800" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horas de Vuelo</label>
+                        <input type="number" id="acHours" placeholder="EJ: 12000" required>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:12px;">
+                        <div style="flex:1;">
+                            <label>Estado</label>
+                            <select id="acStatus" style="width:100%; padding:12px; border:1px solid var(--border-color); border-radius:8px; font-size:1rem; outline:none;">
+                                <option value="Operativa">Operativa</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label>Salud (%)</label>
+                            <input type="number" id="acHealth" min="0" max="100" placeholder="EJ: 95" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="saveFleetBtn">Guardar Aeronave</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Fleet History -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Expediente Técnico - <span id="historyReg"></span></h3>
+                <span class="close-modal" id="closeHistoryModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="background: var(--primary-bg); padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+                    <p><strong>Último Mantenimiento:</strong> <span style="color:var(--text-muted)">Hace 45 días (C-Check)</span></p>
+                    <p><strong>Próximo Mantenimiento:</strong> <span id="historyNextMaint" style="color:var(--status-orange)"></span></p>
+                    <p><strong>Observaciones:</strong> <span style="color:var(--text-muted)">Reemplazo de frenos tren principal pendiente.</span></p>
+                </div>
+                <button type="button" class="btn-secondary" style="width:100%;" onclick="document.getElementById('historyModal').style.display='none'">Cerrar Expediente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/global.js"></script>
+    <script src="../js/flota.js"></script>
+</body>
+</html>
